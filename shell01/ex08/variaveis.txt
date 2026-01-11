@@ -1,0 +1,12 @@
+#exemplo 1
+export FT_NBR1=\\\'\?\"\\\"\'\\
+export FT_NBR2=rcrdmddd
+
+#exemplo 2
+export FT_NBR1=\\\"\\\"\!\\\"\\\"\!\\\"\\\"\!\\\"\\\"\!\\\"\\\"\!\\\"\\\"
+export FT_NBR2=dcrcmcmooododmrrrmorcmcrmomo
+
+#exemplo pessoal (mensagem secreta na mesma base)
+export FT_NBR1=\!\?\!\?\!\?\!\?\!\?\!\?\!\?\!\?
+export FT_NBR2=rmrcocdrmrcdcrrmdmmd
+

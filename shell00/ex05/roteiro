@@ -1,0 +1,18 @@
+Roteiro: Listar os últimos 5 hashes de commit
+Comando:
+
+Bash
+
+#!/bin/sh
+git log -n 5 --format=%H
+Explicação dos parâmetros:
+
+git log: Comando base para acessar o histórico de commits do repositório.
+
+-n 5: Opção de contagem. Limita a saída apenas aos 5 commits mais recentes.
+
+--format=%H: Define o formato de saída.
+
+--format=: Diz ao Git para ignorar informações como autor, data e mensagem, exibindo apenas o que for especificado a seguir.
+
+%H: É o marcador (placeholder) para o Hash completo (SHA-1) do commit.

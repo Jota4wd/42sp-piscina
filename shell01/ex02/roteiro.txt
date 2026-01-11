@@ -1,0 +1,17 @@
+Explicação
+
+find .: Inicia a busca a partir do diretório atual (.) e entra em todas as subpastas recursivamente.
+
+-type f: Filtra os resultados para encontrar apenas arquivos regulares, ignorando diretórios ou links simbólicos.
+
+-name "*.sh": Filtra os arquivos que possuem a extensão .sh. As aspas são obrigatórias para evitar que o shell tente expandir o asterisco antes do comando rodar.
+
+-exec ... \;: Esta flag diz ao find para executar um comando externo para cada arquivo encontrado. O comando termina obrigatoriamente com \;.
+
+basename {} .sh:
+
+O {} é um placeholder que o find substitui pelo caminho do arquivo encontrado (ex: ./pasta/test.sh).
+
+O basename remove o caminho (o ./pasta/).
+
+O segundo argumento .sh diz ao basename para remover também essa extensão do final do nome.

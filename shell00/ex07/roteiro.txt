@@ -1,0 +1,9 @@
+comando
+
+patch a < sw.diff -o b
+
+ATENÇAO:
+
+nao apagar os arquivos swaps q serao descompactados juntos com o a/sw.diff
+
+sem eles o comando nunca ira gerar o b

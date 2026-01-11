@@ -1,0 +1,57 @@
+1. Criar a estrutura (Pastas, Arquivos e Links)
+Primeiro criamos tudo o que define tamanho e índice de links (inodes).
+
+Bash
+
+# Criar pastas
+mkdir test0
+mkdir test2
+
+# Criar arquivos com conteúdo exato (tamanho)
+echo -n "test1" > test1
+echo -n "t" > test3
+echo -n "te" > test4
+# O test5 será um hard link, não use echo nele
+ln test3 test5
+
+# Criar o link simbólico
+ln -s test0 test6
+(Nota: Usei echo -n para não adicionar uma quebra de linha extra que mudaria o tamanho do arquivo).
+
+2. Ajustar as Permissões
+Fazemos o chmod agora para que qualquer alteração de status no sistema de arquivos aconteça antes de fixarmos a hora.
+
+Bash
+
+chmod 715 test0
+chmod 714 test1
+chmod 504 test2
+chmod 404 test3
+chmod 641 test4
+chmod 404 test5
+# No test6 (link simbólico), as permissões geralmente seguem o alvo ou são ignoradas.
+3. Modificar as Datas (O Passo Final do arquivo)
+Agora sim, usamos o touch -t para "congelar" o tempo exatamente como no PDF. Não toque mais nos arquivos após estes comandos.
+
+Bash
+
+touch -t 202406012047 test0
+touch -t 202406012146 test1
+touch -t 202406012245 test2
+touch -t 202406012344 test3
+touch -t 202406012343 test4
+touch -t 202406012344 test5
+touch -t 202406012220 test6
+4. Verificação
+Rode o comando para conferir se as colunas de permissões, links, tamanho e data batem:
+
+Bash
+
+ls -l
+5. Criar o arquivo para entrega
+Com tudo pronto e as datas fixas, gere o tar:
+
+Bash
+
+tar -cf exo2.tar *
+Por que esta ordem? Se você fizesse o ln test3 test5 depois do touch, a data do test3 seria atualizada para o momento atual, estragando o seu "Jun 1". O mesmo vale para as permissões e conteúdo. Fazendo nesta ordem, o exo2.tar levará os metadados perfeitos.

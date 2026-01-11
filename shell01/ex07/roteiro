@@ -1,0 +1,26 @@
+comando:
+
+
+cat /etc/passwd: Lê os dados dos usuários.
+
+grep -v '^#': Remove as linhas de comentário.
+
+sed -n '2~2p': Seleciona uma linha a cada duas, começando pela segunda.
+
+cut -d: -f1: Isola apenas o nome do login.
+
+rev: Inverte as letras de cada login.
+
+sort -r: Coloca os logins invertidos em ordem alfabética decrescente.
+
+sed -n "${FT_LINE1},${FT_LINE2}p": Extrai o intervalo de linhas solicitado.
+
+tr '\n' ',': Coloca tudo em uma linha, trocando o "Enter" por vírgula.
+
+sed 's/, */, /g': Garante o espaço após a vírgula.
+
+sed 's/, $/./': Troca a vírgula do final por um ponto.
+
+
+obviamente cuidado com as variaveis de ambiente.
+a molinette ira testar em um ambiente onde elas sao validas

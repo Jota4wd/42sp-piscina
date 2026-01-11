@@ -1,0 +1,6 @@
+ifconfig: Lista as configurações de interface de rede.
+
+
+grep ether: Filtra apenas as linhas que contêm a palavra "ether" (que é onde o MAC Address fica no BSD/macOS).
+
+cut -d ' ' -f 2: Corta a linha usando o espaço como delimitador (-d ' ') e pega o segundo campo (-f 2), que é justamente o endereço.

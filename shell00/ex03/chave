@@ -1,0 +1,31 @@
+a chave deve ser criada na maquina (ambiente)
+
+1. Gerar a chave RSA
+Execute o comando abaixo no terminal. Quando perguntar onde salvar, apenas dê Enter (ele salvará em ~/.ssh/id_rsa).
+
+Bash
+
+ssh-keygen -t rsa -b 4096
+Passphrase: Se não quiser digitar senha toda vez, aperte Enter duas vezes quando ele perguntar.
+
+2. Localizar o arquivo para entrega
+O comando gerou dois arquivos na pasta ~/.ssh/. O que você precisa entregar é o arquivo público:
+
+id_rsa (Privada - NUNCA entregue esta)
+
+id_rsa.pub (Pública - ESTA é a de entrega)
+
+3. Preparar a pasta de entrega
+Vá para a sua pasta do exercício e copie a chave pública para lá com o nome exato:
+
+Bash
+
+mkdir ex03
+cp ~/.ssh/id_rsa.pub ex03/id_rsa.pub
+4. Atualizar a Intranet
+Para que você consiga dar git push nos projetos da 42, você deve copiar o conteúdo do seu arquivo e colar no seu perfil da Intranet:
+
+Bash
+
+cat ex03/id_rsa.pub
+(Copie toda a linha que começa com ssh-rsa e cola na Intranet).

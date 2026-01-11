@@ -1,0 +1,27 @@
+criaçao
+echo -n 42 > \"\\\?\$\*\'MaRViN\'\*\$\?\\\"
+
+permissoes
+chmod 614 nome_arquivo
+
+data
+touch -t 202510021221 nome_arquivo
+
+
+E os valores numéricos para cada permissão são:
+
+r (leitura): 4
+w (escrita): 2
+x (execução): 1
+- (sem permissão): 0
+
+ordem
+tipo do arquivo
+Proprietário
+Grupo
+Outros
+
+o time stamp eh apenas para evitar a discordia na avaliaçao.
+a molinette soh quer mesmo ver q nao tem \n no final.
+aferindo o tamanho em bytes apenas do 42.
+claro o nome tem q estar correto com os escapes
